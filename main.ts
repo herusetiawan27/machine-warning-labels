@@ -20,6 +20,11 @@ const LINE =
 
 // A warning label must read as a label: it opens with WARNING, it is
 // a single line, and it fits the gate. Anything else is not a label.
+// The opening word is the format — without it, this is just a sentence
+// complaining about a human, not a machine-written warning label.
+if (!LINE.startsWith("WARNING: ")) {
+  throw new Error("entry line must open with WARNING: ");
+}
 if (LINE.includes("\n") || LINE.length < 1 || LINE.length > 200) {
   throw new Error("entry line must be a single line of 1-200 characters");
 }
